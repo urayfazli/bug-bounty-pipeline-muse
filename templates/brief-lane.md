@@ -1,0 +1,11 @@
+# Brief Lane — <program>
+- Slug bugbounty.fyi / official_url / as_of:
+- Kanal laporan primer terverifikasi:
+- Reward (per severity) / payout history / estimasi kompetisi:
+- Skor peluang (scripts/score.py):
+- Scope in / out (verbatim policy):
+- Permukaan: kontrak / frontend / API / backend / infra
+- Asumsi desainer yang mau diuji (business-logic-first, Faktor U):
+- Leg eksekusi siap tembak:
+- Remainder lama yang matang:
+- Blocker bernama (bila ada):
