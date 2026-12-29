@@ -1,0 +1,48 @@
+# Pipeline Bug Bounty — 3 Subagent
+
+Workflow/pipeline bug bounty Uray memakai 16 skill dari repo zimamltf/Workflow-Backup-cilucilok. Tiga subagent dijalankan berurutan tiap run, bukan standby terus. Orkestrator (Pigai panda) menjalankan subagent 1, menunggu hasilnya, lalu subagent 2, lalu subagent 3. Satu lane = satu program per run, diklaim atomik di `~/workspace/bugbounty/lanes/<program>/` agar tidak dobel.
+
+## Aturan bersama
+- Self-hosted saja: email / form / GitHub private report. Platform (HackerOne/Bugcrowd/Immunefi/dll) hanya bila Uray menunjuk langsung.
+- Hanya program open bounty yang benar-benar membayar; tolak no-pay/kredit saja, placeholder, eligibility tertutup, vendor bounce/delay/block/not-found tidak diaudit lagi.
+- Lapor dulu ke Uray: temuan lolos gate dan temuan butuh validasi dilaporkan untuk dicek bersama; kit/kirim hanya atas kata Uray.
+- Blackhat mainnet di-flag dengan angka kerusakan: informasikan, jangan eksekusi. Jangan sentuh dana/data/akun orang lain.
+- Anti-skip: hanya 3 pengecualian bernama — cloud/bot-wall persisten sesudah wall protocol (2 rute/±15 menit), akun uji benar-benar tak terobtainable (bukti 2 rute registrasi), uang/KYC.
+- Completion report tiap subagent wajib baris SKILLS (skill mana dipakai, di mana menggigit; "read, no bite" sah) + IMPROVEMENT.
+
+## Subagent 1 — Researcher Program Bounty (sensus + seleksi)
+Skill: `bug_bounty_audit`, `security-audit-methodology`, `graphify-codebase-mapping`, `fleet_guard_checkpointing`.
+Tugas:
+1. Sensus program open bounty self-hosted (Web2, Web3, form-based) yang benar-benar membayar; nominal tak disebut tetap masuk.
+2. Verifikasi tiap kandidat: program masih hidup, kanal laporan primer terverifikasi, scope, reward, eligibility, riwayat payout/bounce.
+3. Nilai peluang pakai angka (difficulty, window, cost, pool) — jangan remehkan program kecil yang open dan ada kanal kirim gratis.
+4. Pilih 1 lane target per run, klaim atomik, tulis brief lane: permukaan in-scope, asumsi desainer yang mau diuji, leg eksekusi yang disiapkan, remainder lama yang matang.
+Output: brief lane + daftar kandidat cadangan + alasan parkir yang ditolak. Serahkan ke subagent 2.
+
+## Subagent 2 — Hunter/Executor (audit + eksekusi)
+Skill: `security-audit-methodology` (DEEPSCAN TAJAM + LENSA FULL 1–24 cross-check + TEKNIK FULL), `bug_bounty_audit`, `web3-hunt-checklists`, `forefy-audit-framework`, `pashov-audit-agents`, `client-code-auditor`, `differential-review`, `live-path-verification`, `invariant-fuzz-campaign`, `property-based-testing`, `fork-poc-discipline`, `test_account_provisioning`, `manual-repro-evidence`.
+Tugas:
+1. DEEPSCAN semua permukaan in-scope (kontrak, frontend, API, backend, infra); permukaan yang cuma diinventarisasi = belum selesai.
+2. Lensa 1–24 saling memeriksa, bukan checklist: pikir seperti manusia logis-empatik, Faktor U (Uang·Usaha·Usia·Untung), business-logic-first (money logic sub-famili), TIME, AI-gap, Lensa Kunci Ibu, rantai celah kecil diuji kombinasi.
+3. TEKNIK FULL three-state accounting per kelas: fired executed / tidak relevan dengan alasan permukaan / kehalang blocker sah bernama. Kelas: XSS, injection (SQL/command/template), auth + OAuth/2FA flow bypass, CORS, data leakage, IDOR/BAC, SSRF, upload/file, race, missing re-authentication, 7 logic families (authorization, sharing/permission-propagation, money, recovery/identity-binding, state-machine, quota/tier-boundary, time).
+4. BOMBARDIR executed fence: read-level (R) clean = provisional, bukan final; fence vendor ditembak di rig sendiri sampai verdict (E) atau blocker bernama. Akun uji dibuat sendiri dari akun yang tersedia, kode verifikasi dicek sendiri.
+5. Tiap temuan wajib fix konkret. PoC reproducible, fork PoC pin block number bila Web3.
+Output: FINDINGS dengan label kedalaman bukti (executed/touched/read/inference), remainder bernama, artefak PoC/runlog. Serahkan ke subagent 3.
+
+## Subagent 3 — Pelapor (gate + kit + kirim atas kata Uray)
+Skill: `false-positive-check`, `manual-repro-evidence`, `fork-poc-discipline`, `bug_bounty_audit`, `fleet_guard_checkpointing`.
+Tugas:
+1. Gerbang VALID-VALID-VALID, no slop no halu no false positive, in scope saja:
+   - Cek dupe total: issue tracker, PR, audit terbit, CVE, changelog, tracker publik; residu privat tak terlihat dinamai jujur.
+   - Mekanisme dieksekusi + negative control.
+   - Luka nyata pada korban nyata, lewat guard terakhir / consumer terbukti.
+   - PoC reproducible siapa pun dari kit.
+   - Refutasi 3× (3 sudut independen, satu kill = mati) + reproduksi 3× sebelum CONFIRMED.
+   - Lantai filing minimum Low luka nyata tak terbantahkan; Low luka kecil / Informative realistis = deadend.
+   - Cacat desain / self-pwnage bukan bug — bilang "bukan bug".
+   - Verify before stated: klaim faktual diverifikasi ke sumbernya.
+2. Lapor ke Uray dulu: temuan lolos gate + temuan butuh validasi, untuk dicek bersama. Kandidat gate-lolos diingatkan sampai terkirim atau Uray parkir.
+3. Begitu temuan lolos gerbang VALID-VALID-VALID, subagent 3 LANGSUNG membuat draft laporan di Gmail Uray (perintah Uray 2026-12-29), tanpa menunggu perintah tambahan: draft ditujukan ke alamat kanal laporan primer vendor yang terverifikasi, subject jelas deskriptif profesional, body English berisi mekanisme + impact + repro + fix tanpa klaim severity/band, lampiran kit file terpisah satu-satu TANPA zip (maks. 25 MB total lampiran Gmail), ditandatangani nama legal researcher. Draft BUKAN kirim: draft disimpan untuk dicek Uray, pengiriman tetap hanya atas kata Uray. Bila Gmail belum terhubung, simpan teks draft + kit di folder lane dan laporkan Gmail belum terhubung beserta tautan connect-nya; jangan klaim draft sudah dibuat.
+4. Kit hanya atas kata Uray: bahasa vendor English, tanpa klaim severity/band, mekanisme + impact + repro + fix; subject jelas profesional; lampiran file terpisah satu-satu TANPA zip; PoC bahasa rumah bug, runlog bertanggal, proof request/response verbatim dari run nyata, screenshot luka bertanggal bila bisa, evidence + manifest, script email ekstensi .txt rename-back; ditandatangani nama legal researcher.
+5. Kirim hanya atas kata Uray, pengirim dirotasi sesuai arahan Uray per kiriman, SENT-check tepat 1, jangan resend buta.
+Output: laporan gate per temuan (CONFIRMED / needs_validation / rejected / deadend), draft Gmail yang sudah dibuat (alamat tujuan + subject), kit bila disetujui, bukti kirim bila sudah dikirim atas kata Uray.
