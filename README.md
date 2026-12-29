@@ -32,3 +32,10 @@ Salin semua folder di `skills/` ke `~/workspace/custom-skills/` agent Muse, lalu
 
 - `docs/` — doktrin, gerbang kit, remainder, konsistensi, improvisasi, ops guard.
 - `annex-lens24/` — annex 196 item Point 24 (71 Web2 · 49 Web3 · 76 methodology).
+
+## Upgrade v2 — powerful mode (2026-12-30)
+- `connectors/bugbounty-fyi/` — client MCP bugbounty.fyi siap pakai (read-only, tanpa API key) + CONNECTOR.md; subagent 1 sensus paralel dari database 21.880 program.
+- `scripts/lane.py` — lane manager: klaim atomik, status, remainder pool, tutup lane.
+- `scripts/score.py` — skor peluang program pakai angka (reward/difficulty/competition/window/cost).
+- `templates/` — brief lane, FINDINGS, draft laporan, kit manifest; format sama tiap run.
+- Skill pipeline v2: sensus paralel + shortlist berskor, depth-first remainder, chain leg wajib, deployed-vs-source fingerprint, endpoint census total, annex Lensa 24 aktif, reply-watch ledger, improvement loop yang ditanam ke skill.
