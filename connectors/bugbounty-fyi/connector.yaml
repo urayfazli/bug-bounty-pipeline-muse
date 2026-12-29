@@ -1,0 +1,3 @@
+id: "custom.bugbounty-fyi"
+name: "bugbounty.fyi MCP"
+description: "Cari program bug bounty dari database bugbounty.fyi lewat MCP: search_programs, get_program, check_scope, list_changes, get_policy, lookup_security_txt, get_stats. Read-only, tanpa API key."
