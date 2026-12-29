@@ -1,0 +1,5 @@
+name: "test_account_provisioning"
+title: "Provision two test accounts for an account-phase audit"
+description: "Skill bug bounty dari repo zimamltf/Workflow-Backup-cilucilok: Provision two test accounts for an account-phase audit."
+category: "Work and knowledge"
+include_in_prompt: false
