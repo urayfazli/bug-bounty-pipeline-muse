@@ -1,0 +1,5 @@
+name: "bug_bounty_pipeline"
+title: "Pipeline Bug Bounty — 3 Subagent"
+description: "Workflow bug bounty 3 subagent berurutan: subagent 1 researcher program bounty (sensus+seleksi), subagent 2 hunter/executor (deepscan+lensa+teknik full+eksekusi), subagent 3 pelapor (gerbang VALID-VALID-VALID, kit, kirim atas kata Uray), memakai 16 skill cilucilok."
+category: "Work and knowledge"
+include_in_prompt: false
