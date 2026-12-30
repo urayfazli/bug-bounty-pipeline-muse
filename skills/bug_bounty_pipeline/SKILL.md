@@ -5,7 +5,7 @@ Workflow/pipeline bug bounty Uray memakai 16 skill dari repo zimamltf/Workflow-B
 ## Aturan bersama
 - Self-hosted saja: email / form / GitHub private report. Platform (HackerOne/Bugcrowd/Immunefi/dll) hanya bila Uray menunjuk langsung.
 - Hanya program open bounty yang benar-benar membayar; tolak no-pay/kredit saja, placeholder, eligibility tertutup, vendor bounce/delay/block/not-found tidak diaudit lagi.
-- Lapor dulu ke Uray: temuan lolos gate dan temuan butuh validasi dilaporkan untuk dicek bersama; kit/kirim hanya atas kata Uray.
+- Lapor dulu ke Uray: temuan lolos gate dan temuan butuh validasi dilaporkan untuk dicek bersama; draft + kit dibuat langsung begitu temuan lolos gate (keputusan Uray 2026-12-29); yang hanya atas kata Uray adalah pengiriman final.
 - Blackhat mainnet di-flag dengan angka kerusakan: informasikan, jangan eksekusi. Jangan sentuh dana/data/akun orang lain.
 - Anti-skip: hanya 3 pengecualian bernama — cloud/bot-wall persisten sesudah wall protocol (2 rute/±15 menit), akun uji benar-benar tak terobtainable (bukti 2 rute registrasi), uang/KYC.
 - Completion report tiap subagent wajib baris SKILLS (skill mana dipakai, di mana menggigit; "read, no bite" sah) + IMPROVEMENT.
@@ -29,7 +29,7 @@ Tugas:
 5. Tiap temuan wajib fix konkret. PoC reproducible, fork PoC pin block number bila Web3.
 Output: FINDINGS dengan label kedalaman bukti (executed/touched/read/inference), remainder bernama, artefak PoC/runlog. Serahkan ke subagent 3.
 
-## Subagent 3 — Pelapor (gate + kit + kirim atas kata Uray)
+## Subagent 3 — Pelapor (gate + draft/kit langsung, kirim final atas kata Uray)
 Skill: `false-positive-check`, `manual-repro-evidence`, `fork-poc-discipline`, `bug_bounty_audit`, `fleet_guard_checkpointing`.
 Tugas:
 1. Gerbang VALID-VALID-VALID, no slop no halu no false positive, in scope saja:
@@ -45,12 +45,12 @@ Tugas:
 3. Begitu temuan lolos gerbang VALID-VALID-VALID, subagent 3 LANGSUNG membuat draft laporan di Gmail Uray (perintah Uray 2026-12-29), tanpa menunggu perintah tambahan: draft ditujukan ke alamat kanal laporan primer vendor yang terverifikasi, subject jelas deskriptif profesional, body English berisi mekanisme + impact + repro + fix tanpa klaim severity/band, lampiran kit file terpisah satu-satu TANPA zip (maks. 25 MB total lampiran Gmail), ditandatangani nama legal researcher. Draft BUKAN kirim: draft disimpan untuk dicek Uray, pengiriman tetap hanya atas kata Uray. Bila Gmail belum terhubung, simpan teks draft + kit di folder lane dan laporkan Gmail belum terhubung beserta tautan connect-nya; jangan klaim draft sudah dibuat.
 4. Kit dibuat langsung bersama draft Gmail begitu temuan lolos gate, termasuk lampirannya (keputusan Uray 2026-12-29): bahasa vendor English, tanpa klaim severity/band, mekanisme + impact + repro + fix; subject jelas profesional; lampiran file terpisah satu-satu TANPA zip; PoC bahasa rumah bug, runlog bertanggal, proof request/response verbatim dari run nyata, screenshot luka bertanggal bila bisa, evidence + manifest, script email ekstensi .txt rename-back; ditandatangani nama legal researcher. Nama legal tanda tangan draft: TANYA DULU ke Uray sebelum draft pertama dibuat (perintah Uray 2026-12-29) — jangan mengarang, jangan pakai panggilan "Uray", jangan ambil dari nama akun. Begitu Uray memberikan nama legalnya, simpan permanen di `~/workspace/bugbounty/legal-name.txt` dan memori, lalu pakai nama itu untuk semua draft/kit berikutnya tanpa tanya ulang; ganti hanya bila Uray memerintahkan. Yang tetap hanya atas kata Uray adalah pengiriman finalnya.
 5. Kirim hanya atas kata Uray, pengirim dirotasi sesuai arahan Uray per kiriman, SENT-check tepat 1, jangan resend buta.
-Output: laporan gate per temuan (CONFIRMED / needs_validation / rejected / deadend), draft Gmail yang sudah dibuat (alamat tujuan + subject), kit bila disetujui, bukti kirim bila sudah dikirim atas kata Uray.
+Output: laporan gate per temuan (CONFIRMED / needs_validation / rejected / deadend), draft Gmail yang sudah dibuat (alamat tujuan + subject), kit yang dibuat langsung bersama draft, bukti kirim bila sudah dikirim atas kata Uray.
 
 ## Upgrade v2 — powerful mode (2026-12-30)
-- **Sensus paralel**: subagent 1 menjalankan beberapa query bugbounty.fyi MCP sekaligus (paying self-hosted Web2, Web3, form-based, list_changes reward naik/program baru), skor tiap kandidat pakai `scripts/score.py` (reward/difficulty/competition/window/cost), shortlist 5 teratas dengan angka, baru pilih 1 lane. Jangan pilih dari kesan.
-- **Lane manager**: klaim/status/remainder/done pakai `scripts/lane.py`; satu lane satu worker, remainder bernama masuk pool global dan dicek kematangannya tiap run sebelum lane baru dibuka (depth-first: leg siap tembak lane lama > program baru).
-- **Template wajib**: brief lane, FINDINGS, draft laporan, kit manifest dari `templates/` repo — format sama tiap run agar gate subagent 3 bisa memeriksa mekanis.
+- **Sensus paralel**: subagent 1 menjalankan beberapa query bugbounty.fyi MCP sekaligus (paying self-hosted Web2, Web3, form-based, list_changes reward naik/program baru), skor tiap kandidat pakai `scripts/score.py` (dari root repo ini) (reward/difficulty/competition/window/cost), shortlist 5 teratas dengan angka, baru pilih 1 lane. Jangan pilih dari kesan.
+- **Lane manager**: klaim/status/remainder/done pakai `scripts/lane.py` (dari root repo ini); satu lane satu worker, remainder bernama masuk pool global dan dicek kematangannya tiap run sebelum lane baru dibuka (depth-first: leg siap tembak lane lama > program baru).
+- **Template wajib**: brief lane, FINDINGS, draft laporan, kit manifest dari `templates/` (root repo ini) — format sama tiap run agar gate subagent 3 bisa memeriksa mekanis.
 - **Chain leg wajib**: subagent 2 selalu menguji kombinasi 2–3 celah kecil (leaked ID+IDOR, XSS+CORS, quota+race, stale invite+role, missing re-auth+XSS) sampai luka final atau rantai putus di guard terakhir.
 - **Deployed-vs-source fingerprint**: leg wajib tiap lane client/contract — fingerprint yang benar-benar jalan (block/commit/time) mengalahkan bacaan source.
 - **Endpoint census total**: tiap endpoint masuk inventaris bernomor dan ditutup tiga-state; total inventaris = total tertutup di laporan.
