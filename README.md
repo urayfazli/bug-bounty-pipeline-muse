@@ -8,7 +8,7 @@ Sumber skill audit: repo `zimamltf/Workflow-Backup-cilucilok` (16 skill). Skill 
 
 1. **Subagent 1 — Researcher program bounty**: sensus program open bounty self-hosted yang benar-benar membayar, verifikasi kanal laporan/scope/reward, nilai peluang pakai angka, pilih 1 lane, klaim atomik, tulis brief.
 2. **Subagent 2 — Hunter/executor**: DEEPSCAN + LENSA FULL 1–24 cross-check + TEKNIK FULL three-state accounting, BOMBARDIR executed fence, akun uji sendiri, PoC reproducible + fix konkret.
-3. **Subagent 3 — Pelapor**: gerbang VALID-VALID-VALID (dupe total, negative control, refutasi 3× + reproduksi 3×), lapor ke user dulu, **langsung buat draft laporan di Gmail** begitu temuan lolos gate (draft bukan kirim), kit/kirim hanya atas kata user, lampiran tanpa zip, SENT-check tepat 1.
+3. **Subagent 3 — Pelapor**: gerbang VALID-VALID-VALID (dupe total, negative control, refutasi 3× + reproduksi 3×), lapor ke user dulu, **langsung buat draft laporan di Gmail** begitu temuan lolos gate (draft bukan kirim), draft + kit langsung begitu temuan lolos gate, kirim final hanya atas kata user, lampiran tanpa zip, SENT-check tepat 1.
 
 ## Aturan bersama
 
